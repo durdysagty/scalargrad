@@ -27,6 +27,9 @@ class Neuron(Module):
         weighted_sum = sum((wi * xi for wi, xi in zip(self.weights, inputs)), self.bias)
         return self.activation(weighted_sum) if self.activation else weighted_sum
 
+    def __repr__(self) -> str:
+                return f"{f'{self.activation.__name__.title()}_' if self.activation else 'Linear'}Neuron({len(self.weights)})"
+
     def parameters(self) -> list[Value]:
         return self.weights + [self.bias]
 
@@ -37,6 +40,9 @@ class Layer(Module):
 
     def __call__(self, inputs: Sequence[Value | float]) -> Sequence[Value]:
         return [neuron(inputs) for neuron in self.neurons]
+
+    def __repr__(self) -> str:
+            return f"Layer of [{', '.join(str(neuron) for neuron in self.neurons)}]"
 
     def parameters(self) -> list[Value]:
         params = []
@@ -64,6 +70,9 @@ class MLP(Module):
         for layer in self.layers[1:]:
             out = layer(out)
         return out
+
+    def __repr__(self) -> str:
+        return f"MLP of [{', '.join(str(layer) for layer in self.layers)}]"
 
     def parameters(self) -> list[Value]:
         params = []
